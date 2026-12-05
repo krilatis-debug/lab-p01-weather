@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Події: спливання й занурення</title>
+</head>
+<body>
+  <div id="outer" style="padding:30px;background:#cde">outer
+    <div id="middle" style="padding:30px;background:#bdc">middle
+      <button id="inner">inner</button>
+    </div>
+  </div>
+  <pre id="log"></pre>
+  <script>
+    const log = msg => document.getElementById('log').append(msg + '\n');
+    for (const id of ['outer', 'middle', 'inner']) {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => log(`${id}: спливання`));
+      el.addEventListener('click', () => log(`${id}: занурення`), { capture: true });
+    }
+  </script>
+</body>
+</html>
